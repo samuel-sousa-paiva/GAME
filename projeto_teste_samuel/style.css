@@ -1,0 +1,34 @@
+body {
+    background-image: url("Image_fx\ \(2\).png");
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0%;
+}
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  border: 3px solid green; 
+}
+
+
+
+ .grid {    align-items: center;
+            display: grid; 
+            grid-template-columns: repeat(4, 100px); 
+            gap: 10px; 
+        } 
+
+.card { 
+            width: 100px; 
+            height: 100px; 
+            background: #eee; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            font-size: 2em; 
+        } 

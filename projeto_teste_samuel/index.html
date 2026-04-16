@@ -1,0 +1,49 @@
+<!DOCTYPE html> 
+<html>
+<head> 
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+    <div class="center">
+<h1>TABULEIRO DE FUTEBOL</h1><br><br>
+    </div>
+    
+    <div class="grid" id="game"></div>
+
+    <script>
+        const icones = ["⚽","⚽","🥅","🥅","🥇","🥇","❿","❿"];
+        const gradeJogo = document.getElementById("game"); 
+        let cartasViradas = []; 
+
+        // Embaralha e cria os cards
+        icones.sort(() => Math.random() - 0.5).forEach(icone => { 
+            const div = document.createElement("div");
+            div.className = "card";
+            div.dataset.valor = icone; 
+
+            div.onclick = function () { 
+                if (cartasViradas.length < 2 && !this.textContent) { 
+                    this.textContent = this.dataset.valor;
+                    cartasViradas.push(this);
+
+                    if (cartasViradas.length === 2) {
+                        setTimeout(() => {
+                            // compara se os ícones são diferentes
+                            if (cartasViradas[0].dataset.valor !== cartasViradas[1].dataset.valor) {
+                                cartasViradas[0].textContent = "";
+                                cartasViradas[1].textContent = "";
+                            }
+
+                            cartasViradas = []; 
+                        }, 800);
+                    }
+                }
+            };
+
+            gradeJogo.appendChild(div);
+        });
+    </script>
+</body>
+</html>              
